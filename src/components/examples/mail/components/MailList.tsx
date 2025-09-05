@@ -35,20 +35,20 @@ export function MailList({ items }: MailListProps) {
             onClick={() => setSelected(item.id)}
           >
             <div className='flex w-full flex-col gap-1'>
-              <div className='flex items-center'>
-                <div className='flex items-center gap-2'>
-                  <div className='font-semibold'>{item.name}</div>
-                  {!item.read && <span className='flex h-2 w-2 rounded-full bg-blue-600' />}
+              <div className='flex items-start justify-between gap-2'>
+                <div className='flex items-center gap-2 min-w-0 flex-1'>
+                  <div className='font-semibold truncate'>{item.name}</div>
+                  {!item.read && <span className='flex h-2 w-2 rounded-full bg-blue-600 flex-shrink-0' />}
                 </div>
                 <div
-                  className={cn('ml-auto text-xs', selected === item.id ? 'text-foreground' : 'text-muted-foreground')}
+                  className={cn('text-xs flex-shrink-0', selected === item.id ? 'text-foreground' : 'text-muted-foreground')}
                 >
                   {formatDistanceToNow(new Date(item.date), {
                     addSuffix: true
                   })}
                 </div>
               </div>
-              <div className='text-xs font-medium'>{item.subject}</div>
+              <div className='text-xs font-medium break-words'>{item.subject}</div>
             </div>
             <div className='text-muted-foreground line-clamp-2 text-xs'>{item.text.substring(0, 300)}</div>
             {item.labels.length ? (

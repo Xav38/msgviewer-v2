@@ -6,13 +6,8 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import type { Metadata } from 'next'
 
 // Component Imports
-import NextProvider from '@/providers/NextProvider'
-import { SettingsProvider } from '@/contexts/settingsContext'
-import { ThemeProvider } from '@/providers/ThemesProvider'
+import { SimpleThemeProvider } from '@/components/simple-theme-provider'
 import { Toaster } from '@/components/ui/sonner'
-
-// Util Imports
-import { getMode, getSettingsFromCookie } from '@/utils/serverHelpers'
 import { cn } from '@/lib/utils'
 
 // Style Imports
@@ -106,16 +101,12 @@ export const metadata: Metadata = {
   }
 }
 
-const RootLayout = async ({ children }: { children: ReactNode }) => {
-  // Vars
-  const mode = await getMode()
-  const settingsCookie = await getSettingsFromCookie()
-
+const RootLayout = ({ children }: { children: ReactNode }) => {
   return (
     <html
       lang='en'
-      className={cn(fontSans.variable, fontMono.variable, 'flex min-h-full w-full scroll-smooth', mode)}
-      style={{ colorScheme: mode }}
+      className={cn(fontSans.variable, fontMono.variable, 'flex min-h-full w-full scroll-smooth')}
+      suppressHydrationWarning
     >
       <head>
         <link
@@ -124,12 +115,10 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
         />
       </head>
       <body className='flex min-h-full w-full flex-auto flex-col'>
-        <NextProvider attribute='class' defaultTheme='light' enableSystem disableTransitionOnChange>
-          <SettingsProvider settingsCookie={settingsCookie} mode={mode}>
-            <ThemeProvider>{children}</ThemeProvider>
-            <Toaster />
-          </SettingsProvider>
-        </NextProvider>
+        <SimpleThemeProvider>
+          {children}
+          <Toaster />
+        </SimpleThemeProvider>
       </body>
     </html>
   )
