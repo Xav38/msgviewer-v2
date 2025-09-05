@@ -15,7 +15,7 @@ export default async function MailPage() {
   return (
     <>
       <div className='md:hidden'>Please use a desktop browser to view this example.</div>
-      <div className='hidden flex-col rounded-lg border shadow md:flex'>
+      <div className='hidden h-screen flex-col md:flex'>
         <Mail
           accounts={accounts}
           mails={mails}
